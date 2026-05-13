@@ -1,0 +1,31 @@
+[gd_scene load_steps=8 format=3 uid="uid://vqtdgcmjhwwb"]
+
+[ext_resource type="Shader" uid="uid://dy73tpb4vmkuk" path="res://Scene/vfx/grass_blade.gdshader" id="1_efcmr"]
+[ext_resource type="ArrayMesh" uid="uid://k1syv00tyig8" path="res://graphics/vfx/grass_blade.obj" id="1_ey8v8"]
+
+[sub_resource type="Curve" id="Curve_efcmr"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.00389111), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_sad82"]
+curve = SubResource("Curve_efcmr")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_qlgf5"]
+fractal_octaves = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_kwsyg"]
+seamless = true
+noise = SubResource("FastNoiseLite_qlgf5")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sad82"]
+render_priority = 0
+shader = ExtResource("1_efcmr")
+shader_parameter/color = Color(0, 0.503838, 0, 1)
+shader_parameter/shadow_color = Color(0.606626, 0.606626, 0.606626, 1)
+shader_parameter/curve_sampler = SubResource("CurveTexture_sad82")
+shader_parameter/wind_sampler = SubResource("NoiseTexture2D_kwsyg")
+shader_parameter/wind_strength = 0.4
+
+[node name="GrassBlade" type="MeshInstance3D"]
+material_override = SubResource("ShaderMaterial_sad82")
+mesh = ExtResource("1_ey8v8")

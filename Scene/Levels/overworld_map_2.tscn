@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://bxangwf5e87fb"]
+
+[ext_resource type="PackedScene" uid="uid://erlf5ryns6db" path="res://Scene/Levels/overworld_skin.tscn" id="1_2cspu"]
+[ext_resource type="Script" uid="uid://cf4ja6e0htibf" path="res://Scene/Levels/overworld_map_2.gd" id="1_kvfru"]
+[ext_resource type="PackedScene" uid="uid://xxdxqqld7tmn" path="res://Scene/Levels/castle.tscn" id="3_nuq58"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vqasb"]
+
+[node name="Overworld_map2" type="Node3D"]
+script = ExtResource("1_kvfru")
+
+[node name="overworld_environment" parent="." instance=ExtResource("1_2cspu")]
+
+[node name="Castle" parent="." instance=ExtResource("3_nuq58")]
+transform = Transform3D(0.390924, 0, 0.920423, 0, 1, 0, -0.920423, 0, 0.390924, 0, -35.621, 367.787)
+
+[node name="Area3D" type="Area3D" parent="Castle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.10211, 7.64001, -8.68272)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Castle/Area3D"]
+shape = SubResource("BoxShape3D_vqasb")
+
+[connection signal="body_entered" from="Castle/Area3D" to="." method="_on_area_3d_body_entered"]

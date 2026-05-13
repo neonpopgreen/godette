@@ -1,0 +1,192 @@
+[gd_scene load_steps=36 format=3 uid="uid://cclc1gy1i50hr"]
+
+[ext_resource type="PackedScene" uid="uid://dxihy3jat5hpc" path="res://graphics/characters/godette/godette.glb" id="1_804yh"]
+[ext_resource type="Script" uid="uid://c7cqlcoaw076" path="res://Scene/entities/player/godette_skin.gd" id="2_o6ob3"]
+[ext_resource type="Material" uid="uid://bmja44v3sp62t" path="res://Scene/entities/player/godette_overlay.tres" id="3_161m2"]
+[ext_resource type="Texture2D" uid="uid://bgh8x0rsl78s5" path="res://graphics/characters/godette/godette_godette_faces.png" id="3_tanjo"]
+[ext_resource type="Texture2D" uid="uid://cbf5176yt1e2d" path="res://graphics/weapons/barbarian_texture.png" id="4_ae77s"]
+[ext_resource type="PackedScene" uid="uid://dydnnq3ww2uyk" path="res://graphics/weapons/shield.gltf.glb" id="5_650sn"]
+[ext_resource type="PackedScene" uid="uid://02ix7c6cfe1u" path="res://graphics/weapons/wand.gltf" id="5_tanjo"]
+[ext_resource type="PackedScene" uid="uid://cy7dhh26hlpq8" path="res://Scene/weapons/sword.tscn" id="6_tanjo"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_itg2c"]
+albedo_texture = ExtResource("3_tanjo")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_161m2"]
+albedo_texture = ExtResource("4_ae77s")
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_650sn"]
+animation = &"Block"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_3k66g"]
+filter_enabled = true
+filters = [".", "Rig/Skeleton3D:chest", "Rig/Skeleton3D:hand.l", "Rig/Skeleton3D:hand.r", "Rig/Skeleton3D:handslot.l", "Rig/Skeleton3D:handslot.r", "Rig/Skeleton3D:head", "Rig/Skeleton3D:hips", "Rig/Skeleton3D:lowerarm.l", "Rig/Skeleton3D:lowerarm.r", "Rig/Skeleton3D:root", "Rig/Skeleton3D:spine", "Rig/Skeleton3D:upperarm.l", "Rig/Skeleton3D:upperarm.r", "Rig/Skeleton3D:wrist.l", "Rig/Skeleton3D:wrist.r", "SecondAttackTimer"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tanjo"]
+animation = &"1H_Melee_Attack_Chop"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_161m2"]
+animation = &"1H_Melee_Attack_Slice_Horizontal"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xtffh"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_166iu"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_p78rc"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ae77s"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_apbsc"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_apbsc"]
+states/Chop/node = SubResource("AnimationNodeAnimation_tanjo")
+states/Chop/position = Vector2(328, 99.7778)
+states/Slice/node = SubResource("AnimationNodeAnimation_161m2")
+states/Slice/position = Vector2(333.333, 177.259)
+transitions = ["Start", "Chop", SubResource("AnimationNodeStateMachineTransition_xtffh"), "Chop", "Slice", SubResource("AnimationNodeStateMachineTransition_166iu"), "Slice", "Chop", SubResource("AnimationNodeStateMachineTransition_p78rc"), "Chop", "End", SubResource("AnimationNodeStateMachineTransition_ae77s"), "Slice", "End", SubResource("AnimationNodeStateMachineTransition_apbsc")]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_itg2c"]
+animation = &"Spellcast_Shoot"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_xtb4k"]
+fadein_time = 0.2
+fadeout_time = 0.2
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3k66g"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yvver"]
+animation = &"Jump_Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ae77s"]
+animation = &"Running_B"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_650sn"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tanjo"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_161m2"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_itg2c"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xtb4k"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lf8qr"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ucvn1"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_xtffh"]
+states/Idle/node = SubResource("AnimationNodeAnimation_3k66g")
+states/Idle/position = Vector2(296, 75.3333)
+states/Jump_Idle/node = SubResource("AnimationNodeAnimation_yvver")
+states/Jump_Idle/position = Vector2(381.333, 146)
+states/Running/node = SubResource("AnimationNodeAnimation_ae77s")
+states/Running/position = Vector2(504, 87.3333)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_650sn"), "Idle", "Running", SubResource("AnimationNodeStateMachineTransition_tanjo"), "Running", "Idle", SubResource("AnimationNodeStateMachineTransition_161m2"), "Idle", "Jump_Idle", SubResource("AnimationNodeStateMachineTransition_itg2c"), "Jump_Idle", "Idle", SubResource("AnimationNodeStateMachineTransition_xtb4k"), "Jump_Idle", "Running", SubResource("AnimationNodeStateMachineTransition_lf8qr"), "Running", "Jump_Idle", SubResource("AnimationNodeStateMachineTransition_ucvn1")]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_ae77s"]
+filter_enabled = true
+filters = ["Rig/Skeleton3D:chest", "Rig/Skeleton3D:hand.l", "Rig/Skeleton3D:hand.r", "Rig/Skeleton3D:handslot.l", "Rig/Skeleton3D:handslot.r", "Rig/Skeleton3D:head", "Rig/Skeleton3D:hips", "Rig/Skeleton3D:lowerarm.l", "Rig/Skeleton3D:lowerarm.r", "Rig/Skeleton3D:root", "Rig/Skeleton3D:spine", "Rig/Skeleton3D:upperarm.l", "Rig/Skeleton3D:upperarm.r", "Rig/Skeleton3D:wrist.l", "Rig/Skeleton3D:wrist.r"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_166iu"]
+graph_offset = Vector2(-93.5905, 171.762)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_650sn")
+nodes/Animation/position = Vector2(-240, 213.333)
+nodes/AttackOneShot/node = SubResource("AnimationNodeOneShot_3k66g")
+nodes/AttackOneShot/position = Vector2(373.333, 186.667)
+nodes/AttackStateMachine/node = SubResource("AnimationNodeStateMachine_apbsc")
+nodes/AttackStateMachine/position = Vector2(51.5449, 392.249)
+nodes/ExtraAnimation/node = SubResource("AnimationNodeAnimation_itg2c")
+nodes/ExtraAnimation/position = Vector2(533.333, 346.667)
+nodes/ExtraOneShot/node = SubResource("AnimationNodeOneShot_xtb4k")
+nodes/ExtraOneShot/position = Vector2(773.333, 160)
+nodes/MoveStateMachine/node = SubResource("AnimationNodeStateMachine_xtffh")
+nodes/MoveStateMachine/position = Vector2(-240, 26.6667)
+nodes/ShieldBlend/node = SubResource("AnimationNodeBlend2_ae77s")
+nodes/ShieldBlend/position = Vector2(186.667, -53.3333)
+nodes/output/position = Vector2(1040, 186.667)
+node_connections = [&"AttackOneShot", 0, &"ShieldBlend", &"AttackOneShot", 1, &"AttackStateMachine", &"ExtraOneShot", 0, &"AttackOneShot", &"ExtraOneShot", 1, &"ExtraAnimation", &"ShieldBlend", 0, &"MoveStateMachine", &"ShieldBlend", 1, &"Animation", &"output", 0, &"ExtraOneShot"]
+
+[node name="GodetteSkin" instance=ExtResource("1_804yh")]
+script = ExtResource("2_o6ob3")
+
+[node name="Godette_ArmLeft" parent="Rig/Skeleton3D" index="0"]
+material_overlay = ExtResource("3_161m2")
+
+[node name="Godette_ArmRight" parent="Rig/Skeleton3D" index="1"]
+material_overlay = ExtResource("3_161m2")
+
+[node name="Godette_Body" parent="Rig/Skeleton3D" index="2"]
+material_overlay = ExtResource("3_161m2")
+
+[node name="Godette_Head" parent="Rig/Skeleton3D" index="3"]
+material_overlay = ExtResource("3_161m2")
+surface_material_override/0 = SubResource("StandardMaterial3D_itg2c")
+
+[node name="Godette_LegLeft" parent="Rig/Skeleton3D" index="4"]
+material_overlay = ExtResource("3_161m2")
+
+[node name="Godette_LegRight" parent="Rig/Skeleton3D" index="5"]
+material_overlay = ExtResource("3_161m2")
+
+[node name="RightHandSlot" type="BoneAttachment3D" parent="Rig/Skeleton3D" index="6"]
+transform = Transform3D(-0.999999, 4.68393e-07, 4.5731e-07, 3.978e-07, -5.88753e-07, 0.999999, 3.97616e-07, 0.999999, 5.35882e-07, -0.883132, 1.04926, -7.27595e-07)
+bone_name = "handslot.r"
+bone_idx = 13
+
+[node name="wand2" parent="Rig/Skeleton3D/RightHandSlot" index="0" instance=ExtResource("5_tanjo")]
+
+[node name="wand" parent="Rig/Skeleton3D/RightHandSlot/wand2" index="0"]
+material_override = SubResource("StandardMaterial3D_161m2")
+
+[node name="Marker3D" type="Marker3D" parent="Rig/Skeleton3D/RightHandSlot/wand2/wand" index="0"]
+transform = Transform3D(0.999948, -0.0100663, -0.00121118, 0.0100785, 0.999894, 0.0105513, 0.00110472, -0.0105631, 0.999944, -0.0408642, 0.700915, -0.000224113)
+
+[node name="Sword" parent="Rig/Skeleton3D/RightHandSlot" index="1" instance=ExtResource("6_tanjo")]
+visible = false
+
+[node name="LeftHandSlot" type="BoneAttachment3D" parent="Rig/Skeleton3D" index="7"]
+transform = Transform3D(-0.999999, -3.97612e-07, -3.67903e-07, -4.65843e-07, -5.30967e-07, 0.999999, -4.75847e-07, 0.999999, 6.23449e-07, 0.883132, 1.04926, -6.8115e-07)
+bone_name = "handslot.l"
+bone_idx = 8
+
+[node name="shield_gltf" parent="Rig/Skeleton3D/LeftHandSlot" index="0" instance=ExtResource("5_650sn")]
+transform = Transform3D(0.999989, 0.00447394, -0.00121699, -0.00447373, 0.99999, 3.48687e-06, 0.00121708, 1.78814e-06, 0.999999, 0.0094927, 0.0373809, 0.14462)
+
+[node name="AnimationPlayer" parent="." index="1"]
+autoplay = "Running_B"
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="2"]
+tree_root = SubResource("AnimationNodeBlendTree_166iu")
+anim_player = NodePath("../AnimationPlayer")
+parameters/AttackOneShot/active = false
+parameters/AttackOneShot/internal_active = false
+parameters/AttackOneShot/request = 0
+parameters/ExtraOneShot/active = false
+parameters/ExtraOneShot/internal_active = false
+parameters/ExtraOneShot/request = 0
+parameters/ShieldBlend/blend_amount = 0.0
+
+[node name="SecondAttackTimer" type="Timer" parent="." index="3"]
+wait_time = 0.5
+one_shot = true
+
+[node name="BlinkTimer" type="Timer" parent="." index="4"]
+wait_time = 2.1
+autostart = true
+
+[connection signal="timeout" from="BlinkTimer" to="." method="_on_blink_timer_timeout"]
+
+[editable path="Rig/Skeleton3D/RightHandSlot/wand2"]

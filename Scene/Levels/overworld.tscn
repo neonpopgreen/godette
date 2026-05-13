@@ -1,0 +1,155 @@
+[gd_scene load_steps=29 format=3 uid="uid://ug1qlda0edu6"]
+
+[ext_resource type="PackedScene" uid="uid://cm20god222yqr" path="res://Scene/Levels/level.tscn" id="1_10uec"]
+[ext_resource type="Script" uid="uid://do65begth0db2" path="res://Scene/Levels/overworld.gd" id="2_mcvrd"]
+[ext_resource type="PackedScene" uid="uid://qi3wlaflo6hm" path="res://Scene/entities/other/bird.tscn" id="2_na6be"]
+[ext_resource type="PackedScene" uid="uid://erlf5ryns6db" path="res://Scene/Levels/overworld_skin.tscn" id="2_vppjr"]
+[ext_resource type="PackedScene" uid="uid://4rxjeksheb0b" path="res://Scene/Levels/bridge.tscn" id="3_toc3w"]
+[ext_resource type="PackedScene" uid="uid://xxdxqqld7tmn" path="res://Scene/Levels/castle.tscn" id="4_nxiu7"]
+[ext_resource type="PackedScene" uid="uid://bs5dltiba2e5r" path="res://Scene/entities/enemies/skeleton_warrior.tscn" id="4_tuynh"]
+[ext_resource type="PackedScene" uid="uid://rpfkxt5f4mvg" path="res://Scene/entities/enemies/skeleton_mage.tscn" id="6_2pf0o"]
+[ext_resource type="PackedScene" uid="uid://ddk7odc1usppv" path="res://Scene/vfx/water.tscn" id="8_b1lqk"]
+[ext_resource type="AudioStream" uid="uid://cvq05fj2rym4b" path="res://audio/stream.mp3" id="10_2pf0o"]
+[ext_resource type="Script" uid="uid://tynohmjom2ac" path="res://addons/proton_scatter/src/scatter.gd" id="10_jsifs"]
+[ext_resource type="Script" uid="uid://crpdmaw2d6c5" path="res://addons/proton_scatter/src/stack/modifier_stack.gd" id="11_2pf0o"]
+[ext_resource type="Script" uid="uid://dnvsy3ngfp8tk" path="res://addons/proton_scatter/src/modifiers/base_modifier.gd" id="12_gymmu"]
+[ext_resource type="Script" uid="uid://cxddac7y4q13c" path="res://addons/proton_scatter/src/modifiers/create_inside_random.gd" id="13_qoeoc"]
+[ext_resource type="Script" uid="uid://b3ql1jk1d0xj" path="res://addons/proton_scatter/src/modifiers/randomize_transforms.gd" id="14_mg282"]
+[ext_resource type="Script" uid="uid://cybopsb8kc1t3" path="res://addons/proton_scatter/src/modifiers/relax.gd" id="15_jhswa"]
+[ext_resource type="Script" uid="uid://c3y344u7gv60q" path="res://addons/proton_scatter/src/modifiers/project_on_geometry.gd" id="16_ht7ig"]
+[ext_resource type="Script" uid="uid://fno86yp4uu27" path="res://addons/proton_scatter/src/scatter_item.gd" id="17_2jo3k"]
+[ext_resource type="Script" uid="uid://c027lwqpkno1" path="res://addons/proton_scatter/src/scatter_shape.gd" id="18_ldaya"]
+[ext_resource type="Script" uid="uid://bn3wgu3tvco0d" path="res://addons/proton_scatter/src/shapes/sphere_shape.gd" id="19_60ybn"]
+
+[sub_resource type="Curve3D" id="Curve3D_mcvrd"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -115.612, 0, 148.768, -43.466, 0, -39.942, 43.466, 0, 39.942, 101, 0, 147, 0, 0, 0, 0, 0, 0, 114.834, -6.10352e-05, 265.88, 0, 0, 0, 0, 0, 0, -119.39, -9.15527e-05, 307.436, 5.48511, 0, 51.7138, -5.48511, 0, -51.7138, -211.991, 0, 219.828),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tuynh"]
+
+[sub_resource type="Resource" id="Resource_2pf0o"]
+script = ExtResource("13_qoeoc")
+amount = 1000
+enabled = true
+override_global_seed = false
+custom_seed = 0
+restrict_height = true
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_gymmu"]
+script = ExtResource("14_mg282")
+position = Vector3(0.15, 0.15, 0.15)
+rotation = Vector3(20, 360, 20)
+scale = Vector3(0.1, 0.1, 0.1)
+enabled = true
+override_global_seed = false
+custom_seed = 0
+restrict_height = false
+reference_frame = 2
+
+[sub_resource type="Resource" id="Resource_qoeoc"]
+script = ExtResource("15_jhswa")
+iterations = 3
+offset_step = 0.2
+consecutive_step_multiplier = 0.75
+use_computeshader = false
+enabled = true
+override_global_seed = false
+custom_seed = 0
+restrict_height = true
+reference_frame = 0
+
+[sub_resource type="Resource" id="Resource_mg282"]
+script = ExtResource("16_ht7ig")
+ray_direction = Vector3(0, -1, 0)
+ray_length = 5.0
+ray_offset = 5.0
+remove_points_on_miss = false
+align_with_collision_normal = false
+max_slope = 90.0
+collision_mask = 1
+exclude_mask = 0
+enabled = true
+override_global_seed = false
+custom_seed = 0
+restrict_height = false
+reference_frame = 0
+
+[sub_resource type="Resource" id="Resource_jhswa"]
+script = ExtResource("11_2pf0o")
+stack = Array[ExtResource("12_gymmu")]([SubResource("Resource_2pf0o"), SubResource("Resource_gymmu"), SubResource("Resource_qoeoc"), SubResource("Resource_mg282")])
+
+[sub_resource type="Resource" id="Resource_g8bsm"]
+script = ExtResource("19_60ybn")
+radius = 9.39597
+
+[node name="Overworld" instance=ExtResource("1_10uec")]
+script = ExtResource("2_mcvrd")
+
+[node name="Player" parent="Entities" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.69476, -29.8208, 340.731)
+
+[node name="Path3D" type="Path3D" parent="Entities" index="1"]
+curve = SubResource("Curve3D_mcvrd")
+
+[node name="Bird" parent="Entities/Path3D" index="0" instance=ExtResource("2_na6be")]
+transform = Transform3D(-0.00816201, 0, 0.999967, 0, 1, 0, -0.999967, 0, -0.00816201, -115.612, 0, 148.768)
+use_model_front = true
+
+[node name="SkeletonWarrior" parent="Entities" index="2" instance=ExtResource("4_tuynh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.534, -31.2341, 347.74)
+
+[node name="SkeletonMage" parent="Entities" index="3" instance=ExtResource("6_2pf0o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.2782, -89.1371)
+
+[node name="overworld_environment" parent="Environment" index="0" instance=ExtResource("2_vppjr")]
+
+[node name="Bridge" parent="Environment" index="1" instance=ExtResource("3_toc3w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -44.0691, 258.04)
+
+[node name="Castle" parent="Environment" index="2" instance=ExtResource("4_nxiu7")]
+transform = Transform3D(0.390924, 0, 0.920423, 0, 1, 0, -0.920423, 0, 0.390924, 0, -35.621, 367.787)
+
+[node name="Area3D" type="Area3D" parent="Environment/Castle" index="8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.10211, 7.64001, -8.68272)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Castle/Area3D" index="0"]
+shape = SubResource("BoxShape3D_tuynh")
+
+[node name="Water" parent="Environment" index="3" instance=ExtResource("8_b1lqk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -49.1358, 224.065)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Environment/Water" index="0"]
+stream = ExtResource("10_2pf0o")
+autoplay = true
+max_distance = 400.0
+
+[node name="Grass" type="Node3D" parent="Environment" index="4"]
+
+[node name="ProtonScatter" type="Node3D" parent="Environment/Grass" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.63801, 11.6507, -65.1904)
+script = ExtResource("10_jsifs")
+modifier_stack = SubResource("Resource_jhswa")
+Performance/use_chunks = true
+Performance/chunk_dimensions = Vector3(15, 15, 15)
+metadata/_custom_type_script = "uid://tynohmjom2ac"
+
+[node name="ScatterItem" type="Node3D" parent="Environment/Grass/ProtonScatter" index="0"]
+script = ExtResource("17_2jo3k")
+path = "uid://vqtdgcmjhwwb"
+
+[node name="ScatterShape" type="Node3D" parent="Environment/Grass/ProtonScatter" index="1"]
+transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 0, 0, 0)
+script = ExtResource("18_ldaya")
+shape = SubResource("Resource_g8bsm")
+
+[node name="Camera3D" type="Camera3D" parent="." index="5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.760559, 23.4711, -18.3267)
+
+[connection signal="body_entered" from="Environment/Castle/Area3D" to="." method="_on_area_3d_body_entered"]

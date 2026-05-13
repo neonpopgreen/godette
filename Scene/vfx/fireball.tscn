@@ -1,0 +1,59 @@
+[gd_scene load_steps=12 format=3 uid="uid://33cxylgwvb4n"]
+
+[ext_resource type="Script" uid="uid://b5t0hoaqcsuc" path="res://Scene/vfx/fireball.gd" id="1_c7mpu"]
+[ext_resource type="Shader" uid="uid://p438ds7mcj5c" path="res://Scene/vfx/fireball.gdshader" id="2_lqvvm"]
+[ext_resource type="ArrayMesh" uid="uid://dbi85xwqaikhi" path="res://graphics/vfx/fireball_shell_mesh.obj" id="2_o1y3s"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_u0jxj"]
+
+[sub_resource type="Gradient" id="Gradient_k7da6"]
+colors = PackedColorArray(0.886275, 0.0901961, 0, 1, 1, 0.894118, 0.278431, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lnjxu"]
+gradient = SubResource("Gradient_k7da6")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_d6wmf"]
+noise_type = 2
+fractal_type = 0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_116uj"]
+seamless = true
+noise = SubResource("FastNoiseLite_d6wmf")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vn0m3"]
+render_priority = 0
+shader = ExtResource("2_lqvvm")
+shader_parameter/noise_sampler = SubResource("NoiseTexture2D_116uj")
+shader_parameter/gradient_sampler = SubResource("GradientTexture1D_lnjxu")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lqvvm"]
+albedo_color = Color(0.842739, 0.0753685, 0.0809251, 1)
+emission_enabled = true
+emission = Color(0.843137, 0, 0, 1)
+emission_energy_multiplier = 0.68
+
+[sub_resource type="SphereMesh" id="SphereMesh_k7da6"]
+material = SubResource("StandardMaterial3D_lqvvm")
+
+[node name="Fireball" type="Area3D"]
+collision_layer = 8
+collision_mask = 7
+script = ExtResource("1_c7mpu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_u0jxj")
+
+[node name="FireballMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_vn0m3")
+mesh = ExtResource("2_o1y3s")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_k7da6")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 15.0
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

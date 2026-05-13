@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://du8ytd6523ikm"]
+
+[node name="touchControl" type="CanvasLayer"]

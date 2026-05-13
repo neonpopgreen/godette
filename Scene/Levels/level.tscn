@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3 uid="uid://cm20god222yqr"]
+
+[ext_resource type="Script" uid="uid://dmki0rbfx51vn" path="res://Scene/Levels/level.gd" id="1_o8twd"]
+[ext_resource type="PackedScene" uid="uid://crbctx64u4lb4" path="res://Scene/entities/player/player.tscn" id="4_k07c1"]
+[ext_resource type="PackedScene" uid="uid://cqxi7o0pyi1mt" path="res://graphics/weapons/bone.gltf.glb" id="5_k07c1"]
+[ext_resource type="AudioStream" uid="uid://cm8ncbpf8wgf0" path="res://audio/music.ogg" id="7_0popn"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ahbjf"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_na6be"]
+sky_material = SubResource("ProceduralSkyMaterial_ahbjf")
+
+[sub_resource type="Environment" id="Environment_k07c1"]
+background_mode = 2
+sky = SubResource("Sky_na6be")
+tonemap_mode = 2
+
+[node name="Level" type="Node3D"]
+script = ExtResource("1_o8twd")
+
+[node name="Entities" type="Node3D" parent="."]
+
+[node name="Player" parent="Entities" instance=ExtResource("4_k07c1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+
+[node name="bone_gltf" parent="." instance=ExtResource("5_k07c1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.01322, 2.12448)
+
+[node name="Projectiles" type="Node3D" parent="."]
+
+[node name="Environment" type="Node3D" parent="."]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_0popn")
+autoplay = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_k07c1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+light_energy = 0.3
+shadow_enabled = true
+shadow_opacity = 0.9
+shadow_blur = 4.0

@@ -1,0 +1,113 @@
+[gd_scene load_steps=4 format=3 uid="uid://ba5xa8fi3raly"]
+
+[ext_resource type="PackedScene" uid="uid://du8ytd6523ikm" path="res://Scene/touchkeys/touch_control.tscn" id="1_7hher"]
+[ext_resource type="Texture2D" uid="uid://dd6rb0gh8nejc" path="res://icon.svg" id="2_yjquk"]
+[ext_resource type="Texture2D" uid="uid://c25ex25oqe326" path="res://icon.png" id="3_64gpf"]
+
+[node name="ControlButtons" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="touchControl" parent="." instance=ExtResource("1_7hher")]
+
+[node name="Dpad" type="Control" parent="touchControl"]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+
+[node name="up" type="TouchScreenButton" parent="touchControl/Dpad"]
+position = Vector2(157, -356)
+texture_normal = ExtResource("2_yjquk")
+texture_pressed = ExtResource("3_64gpf")
+passby_press = true
+action = "move_forward"
+
+[node name="Down" type="TouchScreenButton" parent="touchControl/Dpad"]
+position = Vector2(155, -126)
+texture_normal = ExtResource("2_yjquk")
+texture_pressed = ExtResource("3_64gpf")
+passby_press = true
+action = "move_backward"
+
+[node name="Right" type="TouchScreenButton" parent="touchControl/Dpad"]
+position = Vector2(274, -237)
+texture_normal = ExtResource("2_yjquk")
+texture_pressed = ExtResource("3_64gpf")
+passby_press = true
+action = "move_right"
+
+[node name="Left" type="TouchScreenButton" parent="touchControl/Dpad"]
+position = Vector2(35, -234)
+texture_normal = ExtResource("2_yjquk")
+texture_pressed = ExtResource("3_64gpf")
+passby_press = true
+action = "move_left"
+
+[node name="Attack" type="Control" parent="touchControl"]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Block" type="TouchScreenButton" parent="touchControl/Attack"]
+position = Vector2(-122, -115)
+texture_normal = ExtResource("2_yjquk")
+texture_pressed = ExtResource("3_64gpf")
+passby_press = true
+action = "block"
+
+[node name="SwitchSpell" type="TouchScreenButton" parent="touchControl/Attack"]
+position = Vector2(-122, -383)
+texture_normal = ExtResource("2_yjquk")
+texture_pressed = ExtResource("3_64gpf")
+passby_press = true
+action = "switch spell"
+
+[node name="Switch" type="TouchScreenButton" parent="touchControl/Attack"]
+position = Vector2(-122, -253)
+texture_normal = ExtResource("2_yjquk")
+texture_pressed = ExtResource("3_64gpf")
+passby_press = true
+action = "switch weapon"
+
+[node name="Jump" type="TouchScreenButton" parent="touchControl/Attack"]
+position = Vector2(-410, -118)
+texture_normal = ExtResource("2_yjquk")
+texture_pressed = ExtResource("3_64gpf")
+passby_press = true
+action = "jump"
+
+[node name="Ability" type="TouchScreenButton" parent="touchControl/Attack"]
+position = Vector2(-256, -116)
+texture_normal = ExtResource("2_yjquk")
+texture_pressed = ExtResource("3_64gpf")
+passby_press = true
+action = "ability"
+
+[node name="PanRight" type="TouchScreenButton" parent="touchControl/Attack"]
+visible = false
+position = Vector2(-417, -118)
+texture_normal = ExtResource("2_yjquk")
+texture_pressed = ExtResource("3_64gpf")
+passby_press = true
+action = "pan_right"
+
+[node name="PanLeft" type="TouchScreenButton" parent="touchControl/Attack"]
+visible = false
+position = Vector2(-552, -121)
+texture_normal = ExtResource("2_yjquk")
+texture_pressed = ExtResource("3_64gpf")
+passby_press = true
+action = "pan_left"

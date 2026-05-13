@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://bhvmjgvweklr8"]
+
+[ext_resource type="Texture2D" uid="uid://c1bbbjkvgcdml" path="res://graphics/ui/heart.png" id="1_0t7rg"]
+[ext_resource type="Shader" uid="uid://ya02iuhftsta" path="res://Scene/entities/player/ui.gdshader" id="1_5kmf2"]
+[ext_resource type="Script" uid="uid://bq22s6ifdtvd4" path="res://Scene/entities/player/heart.gd" id="2_xi0kq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5kmf2"]
+resource_local_to_scene = true
+shader = ExtResource("1_5kmf2")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/progress = 0.0
+shader_parameter/alpha = 1.0
+
+[node name="Heart" type="TextureRect"]
+material = SubResource("ShaderMaterial_5kmf2")
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_0t7rg")
+expand_mode = 2
+stretch_mode = 4
+script = ExtResource("2_xi0kq")

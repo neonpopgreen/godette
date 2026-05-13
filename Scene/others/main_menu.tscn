@@ -1,0 +1,97 @@
+[gd_scene load_steps=7 format=3 uid="uid://cgie88sq5q35j"]
+
+[ext_resource type="Script" uid="uid://bnf3wdujm8j85" path="res://Scene/others/main_menu.gd" id="1_ddtam"]
+[ext_resource type="Texture2D" uid="uid://buxmf6ppijhqv" path="res://graphics/ui/game screen.jpg" id="1_q8p72"]
+[ext_resource type="FontFile" uid="uid://bk3j022f76ycq" path="res://graphics/ui/The Wild Breath of Zelda.otf" id="2_7wbf1"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rfdkd"]
+texture = ExtResource("1_q8p72")
+
+[sub_resource type="Theme" id="Theme_7wbf1"]
+default_font_size = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ddtam"]
+corner_radius_top_left = 100
+
+[node name="Main_menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ddtam")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_rfdkd")
+
+[node name="Buttons" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="HBoxContainer" type="VBoxContainer" parent="Buttons"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -464.0
+offset_top = -321.0
+offset_right = -73.0
+offset_bottom = -62.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Start_game" type="Button" parent="Buttons/HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = SubResource("Theme_7wbf1")
+theme_override_fonts/font = ExtResource("2_7wbf1")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_ddtam")
+text = "Start Game
+"
+
+[node name="Options" type="Button" parent="Buttons/HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 30
+text = "Options
+"
+
+[node name="Special" type="Button" parent="Buttons/HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 30
+text = "Special
+"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 87.0
+offset_top = 84.0
+offset_right = 692.0
+offset_bottom = 153.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_7wbf1")
+theme_override_font_sizes/font_size = 60
+text = "Godette Short Adventure"
+
+[connection signal="pressed" from="Buttons/HBoxContainer/Start_game" to="." method="_on_start_game_pressed"]
+[connection signal="pressed" from="Buttons/HBoxContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="Buttons/HBoxContainer/Special" to="." method="_on_special_pressed"]

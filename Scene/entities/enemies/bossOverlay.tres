@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://dbkbs74js2ewl"]
+
+[ext_resource type="Shader" uid="uid://e3g3hvdlpkf4" path="res://Scene/entities/player/gdskinOverlay.gdshader" id="1_2fqcq"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_2fqcq")
+shader_parameter/color = Color(0.82649, 0.000155583, 8.47101e-05, 1)
+shader_parameter/energy = 1.0
+shader_parameter/alpha = 0.0

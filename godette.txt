@@ -1,0 +1,290 @@
+reimport animations
+-reapeating attack , togleling /
+-jump /
+-second slice /
+-walking /
+-idle /
+-animation with repeating ,linear 
+
+to be done 
+-fixed , not edited just fixed already , spin swing of naganford not damaging the player,probably in track call method
+-warnings in debugger, just add underscore
+-firstperson view when the cam colliding near the head
+-transitioning scene world to other maps
+-fixed , screen ratio and size to fix gui positions 
+-fixed , pan by draging the screen
+-add hit color to mini enemies , must not affect other when changing color
+-sounds sword not ontime and repeating if press many
+-all boss is hitted
+-create menu
+-buttons create art , black and white
+-palitan ang melee para tumama ng madali hirap tumama nung unang hit , 
+-reduce invulnerable to 0.5 or time of the attack of player
+
+plan in the game 
+-short game 
+-add in the map , monster in bridges strong hostile monster , 
+-add non hostile cute monster everywhere for leveling 
+-kill many cute non hostile monster to level up , and when your level is enough , you can now kill monster in the bridge , 
+- you can acquire weapon in secret areas
+-build your own weapon , max 3 weapon , one is lifesteal
+-go to the dungeon , add puzzel , add boss with puzzle , strong damage to boss if solved
+-add camp to restore health 
+-some cute monster is hostile and damage the player 
+- kill the boss finish the game 
+- change the heal and fireball and block and all skills to be one tap 
+- you unlock skills 
+
+research
+-tween 
+-animation ,time scale
+-var with code
+-await
+-random 
+-timer
+-3d physics layers
+-groups next to signal
+- raycast 3d 
+-enums like a dictionary?
+-editing inspector programatically
+-particles
+-shaders
+
+
+learned
+-editable children , showing more node of a model
+-animation tree set the animation player
+-3d physics in project settings , layers
+-one shot animation fade time 0.2
+-when adding function to a animation using call method , edit the filter on oneshot and check the function
+-calling function thru node
+-adding instiantate scene to a node using add child v6:3
+-forloop the child of the node ,6:05
+-@warning_ignore("unused_signal")
+-enable plugin via project setting ,pluggins
+-normal is a direction , like the barel and the player interaction by pushing
+-when to comment the selected code , use cntrl+/
+
+developing june10
+-planning 
+-reading the code 
+- fixing the spining of the boss
+
+developing may27
+-time 3:45 - 4:40 , mag hahakot sako 
+-tried onready and export var not work
+-siguro sa hindi naka calldeffered kaya ayaw gumana , hindi rin kasi tinry na wlang queefree ganun padin 
+-planning 
+
+developing may22
+-time 6:18 - 8:21
+-use const still not working
+-use const in mainmenu and dungeon-map ,still not working 
+-planning to try singleton
+-tryed singleton still not working 
+- use singleton with instantiate
+-fixed the position of player when going out of dungeon
+-removechild not working
+-tried removechild in singleton,remove_child(Test.overworldInit) ,still not working
+-tried call deffered still not working
+-try remove child the dungeon to know if overworld is the only not removable because null , dungeon not working too , p_child data parent != this is true
+-reply the commenter for my problem
+
+lesson may3 finished
+-time 4:48-5:47 
+-make boss change color when hit 
+- adding sounds , audio 3d is for 3d , audio is for normal no volume when far
+- max distance is for the audio , and autoplay , and import loop
+
+lesson apr29 10:19
+-time 4:30-6:10
+-continuing the fireball shader
+-fresnel in fireball , godotshaders.com
+-making the fireball face the target , in fireball.gd/setup
+-making the fireball vanish in 15 sec
+-making a shader for healing and damage
+-making tween for hit and heal
+
+
+lesson apr25 9:57
+-time 3:09-5:00 , nagsako
+-added sophia
+-continue shader of the leaf
+-error not moving ,fixed,typo ,  change the wind sapler to repeat enable 
+-player displacement of grass
+-to see the player by the shader , adding a vec3 on projectsettings/globals/shaderGlobals 
+-assetlib download , protonScatter , for the leaves
+-clicking scatter shape shows the radius size , the sphere can be box sphire etc 
+-clicking protonscatter/createInside , how many in sphere
+-editing the fireball
+
+lesson apr12 9:37
+-time 5:39-5:51,namalengke,7:46-8:15,nagsaing,total 12+14+15 = 41mins
+-grass shader
+-fixing one side mesh,via render_mode cull_disabled;
+-
+
+lesson apr11 9:27
+-time 6:53-8:09,kumain, 8:36-9:16 , total 1:56
+-creating torch
+-color curves , particle change color overtime , use vertex color enable 
+-water,river
+-fragment and vertex in addnode
+-visual scripting shader , 
+
+lesson apr10 8:54
+-time 4:50-6:41 , 1:51
+-creating collision only on staticbody ,trimesh
+-adding rigidbody
+-using single convex on  collising generation work in rigid body
+-moving the barrel
+-transitioning using are3d and add collition3dnode ,colition layer of area 3d , signal body entered on area3d
+-removing error collitoin object destroy on callback via call_deffered
+-adding gravity to enemies
+-particles on player , cpuParticle for lower device , we will use gpu particle
+-particle , process material , particle process material
+-particle ,process material emmision shape , shape that contain the spawn of the mesh
+-particle , draw passes , pass1 can be change to mesh and its color
+-" process material , accelerations ,gravity
+-" process material , display ,scale , scale of the circle
+-" amount
+-" time , explosiveness
+-" geometry instance ,geometry , cast shadow
+
+lesson apr9 8:23
+-time 4:15 ,nagsako,6:02 kumain ,
+-adding meshes in terrain3d
+-re importing model change to uncompress to make it beautiful
+-re importing png of the model ,check the high quality to makeit better
+-removing sun and worldenvironment
+-adding sun via treedots ,
+-in inspector of sun , skymode , light and sky
+-shadow in inspector for sun , blur and opacity
+-in world environment ,in inspector , environment , backgound , sky can be change 
+- " ambient light
+- '" reflected light
+-explanaition to worldenvironment node in inspector
+- " fog
+- " camera attributes ,blur
+- camera fov of camera3dnode
+-ground collor of the sky can be edited in world environment , sky,ground , bottom color
+-fogvolume3d only on forward+
+-omni light , spot light
+-path 3d
+-creating a animation for the bird , flap wings
+
+lesson apr8 7:41mins
+-time 4:22, nagsako,5:57-7:15
+-updating mesh library with collision
+-creating dungeon using gridmap
+-added in assetlib terrain3d 
+-enabling plugin
+-designing terrain via terrain 3d
+-collision layer the 3d
+-error in terrain3d no collition ,fixed , add parameters data directory
+-error in terrain3d black color to all , fixed , adding all texture all terrain types
+
+lesson apr7 6:59mins , 7:26min
+-time 3:27 5:00 , 6:40mins
+-adding stamina bar via clockwise progress
+-making the stamina hide self if 100
+-giving enemy health , boss is overriding
+-introduction to environment
+-world boundary shape of collision shape,inspector
+-csg combiner 3d ,using collision, all of child will have collision
+-blender adding -col to name of mesh in blender
+-new inherited scene ,level scene
+-adding river
+-exercise design the overworld scene
+-collision layer the doodads
+-using gridmap , adding meshlibrary
+-error the gridmap twisted  , maybe delete the gridmap and add new , just reload the project
+-in terrain go to maaterial check the auto shader and height blending , change the auto base to 1 ,auto overlay to 0, because of id
+-to delete meshes , ctrl + leftmousebutton
+-meshes not showing in orthagonal view
+
+
+lesson apr6 6:12:49mins , 6:28mins
+-time 4:19 5:31 / 9:00-10:00
+- adding a heart tscn to heart container
+-error the material parameters in null , fix by dragging the shaders
+-adding invultimer to player in hit function 6:07:50
+-error all hearts vanishing when hit , fixed in resources ,local to scene
+-adding switch spell
+- showing or hiding spell
+-renaming fireball from godet skin ,player to magic 
+-adding mana via progress texture
+
+lesson apr4 5:51mins
+-time 2:41 4:35 , 1:54mins
+-video consumed 26mins
+-fireball with script 
+-shooting fireball but no diretion
+-with direction
+-adding fireball to skel mage
+-getting the entities that can cast spell via for loop
+-connecting all entities that have cast_spell 
+-adding method to tract of skelmage spell cast shoot
+-scripting the direction of fireball of skeleton
+-adding fireball to boss
+-error in 2H_Melee_Attack_Stab used instead of 1H_Melee_Attack_Stab
+-
+-adding hearts 
+-using shaders atlas videotime 5:54
+-making heart 5 shows 6:03
+
+
+
+lesson apr1 5:25mins
+-time 8:19 10:27 , 1:58mins
+-video consumed 35mins
+-squash when hit , but not working in boss
+-over ridding hit for boss
+-add attack on skeleton warrior
+-adding attack on naganford
+-range attack
+-adding fireball scene in level
+-
+--adding weapon for enemy
+-create 3d node
+-add the weapon , bone
+-add raycast
+-fix the length of bone and the raycast to make hit possible
+-add candamage method like the sword
+-physics layer col , player layer only.
+- re import the weapon holder the slash animation so that function can be added 
+-
+
+lesson mar30 4:50:49
+-time 9:20 11:12 , 1:52mins
+-skeleton mage added
+-fixing sword to raycast 3d
+-adding sword can damage by using animation
+-hitting only once not always
+
+lesson mar29 4:27mins
+creating another enemy
+-get glb , set editable children
+- adjust collision
+- main's col layer
+- set animation tree with animation player ,and tree root as blend tree
+-set weapon , boneAttachment , handslot.r ,with children weapon mesh, with refresh
+- remove script , attach new script
+-add animation , advance mode enable
+-
+-t3:50-6:04  
+-in one hr 24mins
+-melee attack animation
+-spin attack animation
+-skelwar enemy add
+
+lesson mar28 3.52mins
+-adding enemies , nagonford
+-move to player
+
+lesson mar27 3.26
+-stop movement 
+-jump with scaling 3.15
+-face change , blink
+-world environment , sky color
+

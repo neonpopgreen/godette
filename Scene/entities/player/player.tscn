@@ -1,0 +1,73 @@
+[gd_scene load_steps=11 format=3 uid="uid://crbctx64u4lb4"]
+
+[ext_resource type="Script" uid="uid://b382ow2wmjand" path="res://Scene/entities/player/player.gd" id="1_ymn4l"]
+[ext_resource type="PackedScene" uid="uid://dj42g0wcwjewp" path="res://Scene/entities/player/camera_controller.tscn" id="2_e0icn"]
+[ext_resource type="PackedScene" uid="uid://cclc1gy1i50hr" path="res://Scene/entities/player/godette_skin.tscn" id="3_r45fk"]
+[ext_resource type="PackedScene" uid="uid://sn6dubk53mpm" path="res://Scene/entities/player/ui.tscn" id="4_rru46"]
+[ext_resource type="AudioStream" uid="uid://brog30lvnpr6b" path="res://audio/sword sound.wav" id="5_rlypc"]
+[ext_resource type="AudioStream" uid="uid://q016xqptbrb" path="res://audio/steps.mp3" id="6_4s5em"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ymn4l"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rru46"]
+emission_shape = 1
+emission_sphere_radius = 0.6
+gravity = Vector3(0, 1, 0)
+scale_min = 0.1
+scale_max = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jlr0r"]
+albedo_color = Color(0.558287, 0.558287, 0.558287, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_rlypc"]
+material = SubResource("StandardMaterial3D_jlr0r")
+
+[node name="Player" type="CharacterBody3D" groups=["Player"]]
+collision_layer = 2
+collision_mask = 29
+script = ExtResource("1_ymn4l")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_ymn4l")
+
+[node name="CameraController" parent="." instance=ExtResource("2_e0icn")]
+transform = Transform3D(1, 0, 0, 0, 0.906308, 0.422618, 0, -0.422618, 0.906308, 0, 1.4, 0)
+min_limit_x = -0.8
+max_limit_y = -0.2
+
+[node name="GodetteSkin" parent="." instance=ExtResource("3_r45fk")]
+
+[node name="UI" parent="." instance=ExtResource("4_rru46")]
+
+[node name="Timers" type="Node" parent="."]
+
+[node name="InvulTimer" type="Timer" parent="Timers"]
+wait_time = 0.8
+one_shot = true
+
+[node name="EnergyRecoveryTimer" type="Timer" parent="Timers"]
+wait_time = 0.2
+autostart = true
+
+[node name="StaminaRecoveryTimer" type="Timer" parent="Timers"]
+wait_time = 0.15
+autostart = true
+
+[node name="RunParticle" type="GPUParticles3D" parent="."]
+transparency = 0.25
+cast_shadow = 0
+process_material = SubResource("ParticleProcessMaterial_rru46")
+draw_pass_1 = SubResource("SphereMesh_rlypc")
+
+[node name="Sounds" type="Node3D" parent="."]
+
+[node name="SwordSound" type="AudioStreamPlayer3D" parent="Sounds"]
+stream = ExtResource("5_rlypc")
+
+[node name="StepSound" type="AudioStreamPlayer3D" parent="Sounds"]
+stream = ExtResource("6_4s5em")
+volume_db = -10.0
+
+[connection signal="timeout" from="Timers/EnergyRecoveryTimer" to="." method="_on_energy_recovery_timer_timeout"]
+[connection signal="timeout" from="Timers/StaminaRecoveryTimer" to="." method="_on_stamina_recovery_timer_timeout"]
